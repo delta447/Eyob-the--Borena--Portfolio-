@@ -1,0 +1,171 @@
+
+ <!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>እዮብ the ቦረና | Personal Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- CSS ክፍል --- */
+        :root {
+            --primary-glow: #00f2fe;
+            --secondary-glow: #4facfe;
+            --dark-bg: #0f172a;
+            --accent-gold: #fbbf24;
+            --text-white: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--dark-bg); color: var(--text-white); overflow-x: hidden; }
+
+        /* Navigation */
+        nav { background: rgba(15, 23, 42, 0.95); padding: 15px; position: fixed; width: 100%; top: 0; z-index: 1000; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: auto; }
+        .logo { font-size: 1.2rem; font-weight: bold; color: var(--primary-glow); text-transform: uppercase; animation: neonPulse 2s infinite alternate; }
+        .nav-links { list-style: none; display: flex; gap: 15px; }
+        .nav-links a { color: white; text-decoration: none; font-size: 0.9rem; }
+
+        /* Hero Section */
+        .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+        .profile-img { width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--primary-glow); box-shadow: 0 0 20px var(--secondary-glow); animation: float 3s ease-in-out infinite; object-fit: cover; }
+        .neon-text { margin-top: 20px; font-size: 2.5rem; background: linear-gradient(to right, #00f2fe, #4facfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { font-size: 1.1rem; opacity: 0.8; margin-top: 10px; }
+
+        /* Scrolling Text Animation */
+        .scrolling-wrapper { background: rgba(255,255,255,0.05); padding: 15px 0; overflow: hidden; border-top: 2px solid var(--accent-gold); border-bottom: 2px solid var(--accent-gold); margin: 30px 0; }
+        .scrolling-text { white-space: nowrap; font-size: 1.8rem; font-weight: 900; color: var(--accent-gold); display: inline-block; animation: scrollRight 12s linear infinite; }
+
+        /* About Section */
+        .about { padding: 60px 20px; max-width: 800px; margin: auto; }
+        .about-card { background: #1e293b; padding: 30px; border-radius: 25px; border: 1px solid var(--secondary-glow); text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .about h2 { color: var(--primary-glow); margin-bottom: 15px; }
+
+        /* Portfolio */
+        .portfolio { padding: 60px 20px; max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; color: var(--accent-gold); margin-bottom: 30px; font-size: 2rem; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; }
+        .logo-box { height: 180px; border-radius: 15px; overflow: hidden; perspective: 1000px; border: 1px solid rgba(255,255,255,0.1); }
+        .logo-box img { width: 100%; height: 100%; object-fit: cover; transition: 1s; }
+        .logo-box:hover img { transform: rotateY(360deg); }
+
+        /* Forms */
+        .form-section { padding: 40px 20px; max-width: 1100px; margin: auto; }
+        .form-container { background: #1e293b; padding: 25px; border-radius: 20px; border-left: 5px solid var(--primary-glow); margin-bottom: 30px; }
+        .feedback-box { border-left-color: var(--accent-gold); }
+        input, textarea { width: 100%; padding: 12px; margin: 8px 0; background: #0f172a; border: 1px solid #334155; color: white; border-radius: 8px; font-size: 1rem; }
+ button { border: none; padding: 12px; border-radius: 30px; font-weight: bold; cursor: pointer; width: 100%; transition: 0.3s; }
+        .btn-main { background: var(--primary-glow); color: #000; }
+        .btn-alt { background: var(--accent-gold); color: #000; }
+        button:hover { transform: scale(1.02); opacity: 0.9; }
+
+        /* Footer */
+        footer { background: #070b14; padding: 40px 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
+        .footer-info p { margin: 8px 0; font-size: 0.9rem; color: #94a3b8; }
+        .social-icons { margin: 20px 0; }
+        .social-icons a { font-size: 2.2rem; margin: 0 12px; text-decoration: none; display: inline-block; transition: 0.3s; }
+        .fb { color: #1877F2; } .tg { color: #0088cc; } .wa { color: #25D366; }
+        .dev-tag { margin-top: 25px; color: var(--accent-gold); font-size: 0.8rem; font-weight: bold; letter-spacing: 1px; }
+
+        /* Animations */
+        @keyframes scrollRight { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        @keyframes neonPulse { from { text-shadow: 0 0 5px var(--primary-glow); } to { text-shadow: 0 0 15px var(--primary-glow); } }
+
+        @media (max-width: 480px) { .neon-text { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <div class="logo">እዮብ the ቦረና</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio">Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <img src="photo.jpg" alt="እዮብ the ቦረና" class="profile-img">
+        <h1 class="neon-text">እዮብ the ቦረና</h1>
+        <p class="subtitle">System Developer & Graphic Designer</p>
+    </section>
+
+    <div class="scrolling-wrapper">
+        <div class="scrolling-text">
+            እዮብ the ቦረና | እዮብ the ቦረና | እዮብ the ቦረና | እዮብ the ቦረና | እዮብ the ቦረና
+        </div>
+    </div>
+
+    <section class="about" id="about">
+        <div class="about-card">
+            <h2>ስለ እኔ (About Me)</h2>
+            <p>ሰላም! እኔ እዮብ the ቦረና እባላለሁ። ልዩ የሆኑ የሲስተም ዲዛይኖችን እና የግራፊክስ ስራዎችን በመስራት የታወኩ ባለሙያ ነኝ። የሰዎችን ፍላጎት ወደ ቴክኖሎጂ መቀየር ደስታዬ ነው።</p>
+        </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+        <h2 class="section-title">የሰራኋቸው ሎጎዎች</h2>
+        <div class="portfolio-grid">
+            <div class="logo-box"><img src="yirgalem city logo.jpg"></div>
+            <div class="logo-box"><img src="new logo YPTC.jpg"></div>
+            <div class="logo-box"><img src="mezegaga.jpg"></div>
+            <div class="logo-box"><img src="secondery sechool.jpg"></div>
+            <div class="logo-box"><img src="hawasssa poly.jpg"></div>
+            <div class="logo-box"><img src="butajira poly logo.jpg"></div>
+            <div class="logo-box"><img src="kkosa debere hawariyat mahber logo.jpg"></div>
+            <div class="logo-box"><img src="amina jemal adola weyu logo.jpg"></div>
+            <div class="logo-box"><img src="addis abeba low maheber logo.jpg"></div>
+            <div class="logo-box"><img src="AME acadamiy logo.jpg"></div>
+        </div>
+    </section>
+
+    <section class="form-section" id="contact">
+        <div class="form-container">
+            <h3>መልዕክት ይላኩ (Contact)</h3>
+            <form action="https://formspree.io/f/xzdokgdv" method="POST">
+                <input type="text" name="ስም" placeholder="ስም" required>
+                <input type="email" name="ኢሜይል" placeholder="ኢሜይል" required>
+                <textarea name="መልዕክት" rows="3" placeholder="መልዕክትዎ..." required></textarea>
+                
+                <input type="hidden" name="_next" value="https://eyob-the-borena.netlify.app">
+                
+                <button type="submit" class="btn-main">ላክ</button>
+            </form>
+        </div>
+ <div class="form-container feedback-box">
+            <h3>አስተያየት (Feedback)</h3>
+            <form action="https://formspree.io/f/xzdokgdv" method="POST">
+                <input type="text" name="ርዕስ" placeholder="ርዕስ" required>
+                <textarea name="አስተያየት" rows="3" placeholder="የእርሶ አስተያየት..." required></textarea>
+                
+                <input type="hidden" name="_next" value="https://eyob-the-borena.netlify.app">
+                
+                <button type="submit" class="btn-alt">አስተያየት ስጥ</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-info">
+            <p><i class="fas fa-map-marker-alt"></i> ይርጋዓለም፣ ሲዳማ፣ ኢትዮጵያ</p>
+            <p><i class="fas fa-phone"></i> +251-9-26-98-92-98</p>
+            <p><i class="fas fa-envelope"></i> deltabesha27@gmail.com</p>
+        </div>
+
+        <div class="social-icons">
+            <a href="#" class="fb"><i class="fab fa-facebook"></i></a>
+            <a href="https://t.me/EYOBYIRGALEM2004" target="_blank" class="tg"><i class="fab fa-telegram"></i></a>
+            <a href="https://wa.me/251926989298" target="_blank" class="wa"><i class="fab fa-whatsapp"></i></a>
+        </div>
+
+        <p class="dev-tag">SYSTEM DEVELOPER AND DESIGN BY : እዮብ THE ቦረና</p>
+    </footer>
+
+</body>
+</html>
